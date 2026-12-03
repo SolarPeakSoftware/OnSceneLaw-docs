@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open in OnSceneLaw</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1320;
+      --card: #131e31;
+      --border: #25344d;
+      --text: #f3f6fb;
+      --muted: #9eb0c9;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #16233a 0%, var(--bg) 65%);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .ref-pill {
+      display: none;
+      margin: 0 auto 20px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .foot {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot a { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge" id="card-badge">Shared from OnSceneLaw</div>
+    <h1>View this card in OnSceneLaw</h1>
+    <p>
+      If you already have OnSceneLaw installed, open this link with the app.
+      New to OnSceneLaw? Download it below to get a <strong>48-hour full-access preview</strong> with no account required.
+    </p>
+    <div class="ref-pill" id="card-ref"></div>
+    <div class="actions" id="store-actions">
+      <a class="btn btn-primary" id="play-btn" href="https://play.google.com/store/apps/details?id=com.onscenelaw.app">
+        Get it on Google Play
+      </a>
+      <span class="btn btn-secondary" id="ios-btn">
+        iOS App Store — Coming Soon
+      </span>
+    </div>
+    <p class="foot"><a href="https://onscenelaw.com">Learn more at onscenelaw.com</a></p>
+  </main>
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+      var params = new URLSearchParams(window.location.search);
+      var type = (path[0] === 'open' && path[1]) ? path[1] : (params.get('type') || '');
+      var id = (path[0] === 'open' && path[2]) ? path[2] : (params.get('id') || '');
+      var labels = {
+        offence: 'Offence Card',
+        case: 'Case Law Card',
+        reference: 'Quick Reference',
+        ref: 'Quick Reference',
+        guide: 'Occurrence Guide'
+      };
+      if (type && labels[type.toLowerCase()]) {
+        document.getElementById('card-badge').textContent = 'Shared ' + labels[type.toLowerCase()];
+      }
+      if (id) {
+        var pill = document.getElementById('card-ref');
+        pill.textContent = 'Card ID: ' + decodeURIComponent(id);
+        pill.style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+</html>
