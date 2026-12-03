@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.onscenelaw.app",
+      "sha256_cert_fingerprints": [
+        "DD:8C:79:3B:D0:60:F0:E0:94:EE:1A:91:5A:85:35:B8:95:84:70:9D:84:65:56:F2:7B:D2:69:92:21:7F:CA:01"
+      ]
+    }
+  }
+]
