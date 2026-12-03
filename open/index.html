@@ -117,6 +117,9 @@
     </p>
     <div class="ref-pill" id="card-ref"></div>
     <div class="actions" id="store-actions">
+      <a class="btn btn-primary" id="open-app-btn" href="#" style="display:none;">
+        Open in OnSceneLaw
+      </a>
       <a class="btn btn-primary" id="play-btn" href="https://play.google.com/store/apps/details?id=com.onscenelaw.app">
         Get it on Google Play
       </a>
@@ -146,6 +149,16 @@
         var pill = document.getElementById('card-ref');
         pill.textContent = 'Card ID: ' + decodeURIComponent(id);
         pill.style.display = 'block';
+      }
+      var isAndroid = /Android/i.test(navigator.userAgent || '');
+      if (isAndroid && type && id) {
+        var openBtn = document.getElementById('open-app-btn');
+        var playBtn = document.getElementById('play-btn');
+        var fallback = encodeURIComponent('https://play.google.com/store/apps/details?id=com.onscenelaw.app');
+        var intentPath = 'onscenelaw.com/open/?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id);
+        openBtn.href = 'intent://' + intentPath + '#Intent;scheme=https;package=com.onscenelaw.app;S.browser_fallback_url=' + fallback + ';end';
+        openBtn.style.display = 'block';
+        playBtn.className = 'btn btn-secondary';
       }
     })();
   </script>
